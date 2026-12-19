@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cooperation Portal | Private, Govt, NGO & Cooperatives</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f1f5f9;color:#222}
+header{background:#071425;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+header b{font-size:20px} header b span{color:#ffcc00}
+nav a{color:#fff;text-decoration:none;margin-left:15px;font-size:14px}
+.btn{background:#f59e0b;color:#000;padding:10px 18px;border-radius:20px;font-weight:800;text-decoration:none;display:inline-block;border:0;cursor:pointer}
+.hero{background:linear-gradient(rgba(7,20,37,.85),rgba(7,20,37,.85)),url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200');background-size:cover;color:#fff;text-align:center;padding:60px 20px}
+.hero h1{font-size:32px;line-height:1.2}
+.hero p{margin:15px 0;color:#ddd}
+.section{max-width:1100px;margin:auto;padding:30px 15px}
+h2{text-align:center;margin-bottom:5px}
+.sub{text-align:center;color:#666;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.card{background:#fff;padding:20px;border-radius:14px;text-align:center;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+.card h3{margin:10px 0}
+.card p{font-size:14px;color:#555;line-height:1.6}
+.card .icon{font-size:35px}
+.dash{background:#fff;padding:20px;border-radius:14px;margin-top:20px;display:none}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
+@media(max-width:768px){.grid{grid-template-columns:1fr 1fr} nav{display:none} .hero h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header><b>COOP<span>PORTAL</span></b><nav><a href="#">Home</a><a href="#portals">Portals</a><a href="#login">Login</a></nav><a class="btn" href="#login">Login</a></header>
+
+<div class="hero">
+<h1>One Portal for Private Sector,<br>Government, NGOs & Cooperatives</h1>
+<p>Communicate, Create Quotations, Pay Securely & Get Recommendations - All in One Place</p>
+<a class="btn" href="#portals">Explore Portals ↓</a>
+<a class="btn" style="background:#fff" href="#login">Try Demo Login</a>
+</div>
+
+<div class="section" id="portals">
+<h2>Choose Your Portal</h2>
+<p class="sub">Each department has its own secure dashboard</p>
+<div class="grid">
+<div class="card"><div class="icon">🏢</div><h3>Private Sector</h3><p>Companies, Suppliers & Investors. Send quotations, track payments.</p><button class="btn" onclick="openPortal('Private Sector')">Enter Portal</button></div>
+<div class="card"><div class="icon">🏛️</div><h3>Government</h3><p>Ministries & Counties. Approve projects, manage cooperatives.</p><button class="btn" onclick="openPortal('Government')">Enter Portal</button></div>
+<div class="card"><div class="icon">❤️</div><h3>NGOs</h3><p>NGOs & Donors. Manage programs, send requests & reports.</p><button class="btn" onclick="openPortal('NGO')">Enter Portal</button></div>
+<div class="card"><div class="icon">🤝</div><h3>Cooperatives</h3><p>SACCOs & Farmer Groups. Request funding, get recommendations.</p><button class="btn" onclick="openPortal('Cooperative')">Enter Portal</button></div>
+</div>
+
+<div id="dash" class="dash">
+<h3 id="dashTitle">Welcome</h3>
+<p id="dashText" style="color:#555;margin:10px 0"></p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn" onclick="alert('Messages Module - Part 2')">💬 Messages</button>
+<button class="btn" style="background:#25D366" onclick="alert('Quotation Module - Part 2')">📄 Quotations</button>
+<button class="btn" style="background:#0a1f33;color:#fff" onclick="alert('Payments Module - Part 3')">💳 Payments</button>
+</div>
+</div>
+</div>
+
+<div class="section" id="login" style="max-width:500px">
+<h2>Demo Login - Secure Access</h2>
+<p class="sub">Try: demo@coop.com / 1234</p>
+<div class="card" style="text-align:left">
+<label>Email</label><input id="email" placeholder="demo@coop.com">
+<label>Password</label><input id="pass" type="password" placeholder="1234">
+<label>Role</label><select id="role"><option>Private Sector</option><option>Government</option><option>NGO</option><option>Cooperative</option><option>Admin</option></select>
+<button class="btn" style="width:100%;margin-top:10px" onclick="login()">Login Securely 🔒</button>
+<p id="loginMsg" style="text-align:center;margin-top:10px;font-weight:700"></p>
+</div>
+</div>
+
+<script>
+function openPortal(name){
+let d=document.getElementById('dash');
+d.style.display='block';
+document.getElementById('dashTitle').innerText='Welcome to '+name+' Portal';
+document.getElementById('dashText').innerText='You are logged in as '+name+'. You can send messages, create quotations and view payments. Full features in Part 2 & 3.';
+d.scrollIntoView({behavior:'smooth'});
+}
+function login(){
+let e=document.getElementById('email').value;
+let p=document.getElementById('pass').value;
+let r=document.getElementById('role').value;
+let m=document.getElementById('loginMsg');
+if(e=='demo@coop.com' && p=='1234'){m.style.color='green';m.innerText='✅ Login Success! Welcome '+r+' - Redirecting to Dashboard...';openPortal(r);}
+else{m.style.color='red';m.innerText='❌ Wrong login. Try demo@coop.com / 1234';}
+}
+</script>
+<!-- PART 2 START -->
+<div class="section" id="messages">
+<h2>Communication Portal</h2>
+<p class="sub">Departments zinachat hapa - kama WhatsApp ya ndani</p>
+<div style="display:grid;grid-template-columns:1fr 2fr;gap:15px">
+<div class="card" style="text-align:left">
+<h3>Departments</h3>
+<div onclick="selectChat('Government')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">🏛️ Government <span style="float:right;background:red;color:#fff;padding:2px 8px;border-radius:10px;font-size:12px">2</span></div>
+<div onclick="selectChat('NGO - Save Children')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">❤️ NGO - Save Children</div>
+<div onclick="selectChat('Private - Safaricom Ltd')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">🏢 Private - Safaricom Ltd</div>
+<div onclick="selectChat('Cooperative - Meru Farmers')" style="padding:12px;border-bottom:1px solid #eee;cursor:pointer">🤝 Cooperative - Meru Farmers</div>
+</div>
+<div class="card" style="text-align:left">
+<h3 id="chatName">🏛️ Government</h3>
+<div id="chatBox2" style="height:200px;overflow:auto;background:#f8fafc;padding:10px;border-radius:10px;margin:10px 0">
+<div style="background:#e0f2fe;padding:8px;border-radius:10px;margin:5px 0">Government: Hello, tunahitaji quotation ya laptops 20</div>
+<div style="background:#fff3d6;padding:8px;border-radius:10px;margin:5px 0;text-align:right">You: Sawa, nitatuma quotation leo</div>
+</div>
+<div style="display:flex;gap:8px"><input id="msgInput" placeholder="Andika ujumbe..."><button class="btn" onclick="sendMsg()">Send</button></div>
+</div>
+</div>
+</div>
+
+<div class="section" id="quotation" style="background:#fff;border-radius:16px">
+<h2>Create Quotation</h2>
+<p class="sub">Jaza, system inatengeneza quotation automatic + PDF style</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+<div>
+<label>Client / Department</label><select id="qClient"><option>Government - Ministry</option><option>NGO - Save Children</option><option>Cooperative - Meru Farmers</option><option>Private Sector</option></select>
+<label>Service / Product</label><input id="qService" placeholder="e.g. 20 Laptops, Website, Training">
+<label>Quantity</label><input id="qQty" type="number" value="1" oninput="calcQ()">
+<label>Price per Unit (KES)</label><input id="qPrice" type="number" value="50000" oninput="calcQ()">
+<button class="btn" style="width:100%;margin-top:10px" onclick="createQuote()">Generate Quotation 📄</button>
+</div>
+<div id="quotePreview" style="background:#f8fafc;padding:20px;border-radius:12px;border:1px dashed #aaa">
+<h3 style="text-align:center">QUOTATION PREVIEW</h3>
+<p style="text-align:center;color:#888;font-size:13px">Jaza fomu kuona hapa</p>
+<p><b>Quotation No:</b> <span id="qNo">-</span></p>
+<p><b>Client:</b> <span id="qClientOut">-</span></p>
+<p><b>Service:</b> <span id="qServiceOut">-</span></p>
+<p><b>Qty x Price:</b> <span id="qCalc">-</span></p>
+<h3>Total: KES <span id="qTotal">0</span></h3>
+<p style="color:green;font-size:13px" id="qStatus"></p>
+<button class="btn" style="background:#25D366" onclick="alert('Quotation Sent! Client atapata notification. - Part 3 tutaongeza Payment')">Send to Client ✅</button>
+<button class="btn" style="background:#0a1f33;color:#fff" onclick="window.print()">Print / Save PDF 🖨️</button>
+</div>
+</div>
+</div>
+
+<script>
+let currentChat='Government';
+function selectChat(name){currentChat=name;document.getElementById('chatName').innerText='💬 '+name;document.getElementById('chatBox2').innerHTML='<div style="background:#e0f2fe;padding:8px;border-radius:10px;margin:5px 0">'+name+': Hello, tunahitaji kushirikiana na nyinyi</div>';}
+function sendMsg(){let i=document.getElementById('msgInput');if(!i.value)return;let b=document.getElementById('chatBox2');b.innerHTML+='<div style="background:#fff3d6;padding:8px;border-radius:10px;margin:5px 0;text-align:right">You: '+i.value+'</div>';setTimeout(()=>{b.innerHTML+='<div style="background:#e0f2fe;padding:8px;border-radius:10px;margin:5px 0">'+currentChat+': Asante, tumepokea. Tutajibu na quotation.</div>';b.scrollTop=b.scrollHeight;},800);i.value='';b.scrollTop=b.scrollHeight;}
+function calcQ(){let q=document.getElementById('qQty').value||0;let p=document.getElementById('qPrice').value||0;document.getElementById('qCalc').innerText=q+' x '+p;document.getElementById('qTotal').innerText=(q*p).toLocaleString();}
+function createQuote(){
+document.getElementById('qNo').innerText='QT-'+Math.floor(1000+Math.random()*9000);
+document.getElementById('qClientOut').innerText=document.getElementById('qClient').value;
+document.getElementById('qServiceOut').innerText=document.getElementById('qService').value||'-';
+calcQ();
+document.getElementById('qStatus').innerText='✅ Quotation Ready - Valid for 14 Days';
+}
+calcQ();
+</script>
+<!-- PART 2 END -->
+ <!-- PART 3 FINAL START -->
+<div class="section" id="payments">
+<h2>Secure Payments</h2>
+<p class="sub">Lipa quotation kwa njia salama - Demo Mode</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:15px">
+<div class="card" style="text-align:left">
+<h3>💳 Pay Quotation</h3>
+<label>Quotation No</label><input id="payQ" placeholder="e.g. QT-1234" value="QT-4521">
+<label>Amount (KES)</label><input id="payAmt" type="number" value="50000">
+<label>Payment Method</label><select id="payMethod"><option>M-Pesa</option><option>Card - Visa / Mastercard</option><option>PayPal / Stripe</option><option>Bank Transfer</option></select>
+<label id="mpesaLabel">M-Pesa Number</label><input id="mpesaNum" placeholder="0710 000000">
+<button class="btn" style="width:100%;background:#25D366" onclick="payNow()">Pay Now 🔒 Secure</button>
+<p id="payMsg" style="text-align:center;margin-top:10px;font-weight:700"></p>
+<div id="receipt" style="display:none;background:#e8f5e9;padding:15px;border-radius:10px;margin-top:10px">
+<h4 style="text-align:center">✅ PAYMENT RECEIPT</h4>
+<p><b>Receipt:</b> <span id="rNo"></span></p>
+<p><b>Quotation:</b> <span id="rQ"></span></p>
+<p><b>Amount:</b> KES <span id="rAmt"></span></p>
+<p><b>Method:</b> <span id="rMethod"></span></p>
+<p><b>Status:</b> <span style="color:green">PAID & VERIFIED</span></p>
+</div>
+</div>
+<div class="card" style="text-align:left">
+<h3>⭐ Recommendations For You</h3>
+<p style="color:#666;font-size:14px">Kulingana na profile yako, tunakupendekeza:</p>
+<div style="background:#fff7ed;padding:12px;border-radius:10px;margin:10px 0"><b>🤝 Meru Farmers Cooperative</b><br><span style="font-size:13px;color:#555">Match 92% - Inahitaji laptops na training. Budget KES 1.2M</span><br><button class="btn" style="margin-top:8px;padding:6px 12px;font-size:13px" onclick="alert('Request sent to Meru Farmers!')">Connect →</button></div>
+<div style="background:#eff6ff;padding:12px;border-radius:10px;margin:10px 0"><b>🏛️ Govt - Ministry of Agriculture</b><br><span style="font-size:13px;color:#555">Match 88% - Tender ya website ya cooperatives</span><br><button class="btn" style="margin-top:8px;padding:6px 12px;font-size:13px" onclick="alert('Request sent to Ministry!')">Connect →</button></div>
+<div style="background:#fdf2f8;padding:12px;border-radius:10px;margin:10px 0"><b>❤️ NGO - Save Children Kenya</b><br><span style="font-size:13px;color:#555">Match 85% - Program ya digital literacy</span><br><button class="btn" style="margin-top:8px;padding:6px 12px;font-size:13px" onclick="alert('Request sent to NGO!')">Connect →</button></div>
+</div>
+</div>
+</div>
+
+<div class="section" style="background:#071425;color:#fff;border-radius:16px">
+<h2 style="color:#fff">🔒 Cybersecurity & Trust</h2>
+<p class="sub" style="color:#ccc">Hii portal imelindwa kama bank</p>
+<div class="grid" style="grid-template-columns:repeat(4,1fr)">
+<div style="background:#0f2a44;padding:15px;border-radius:12px;text-align:center"><div style="font-size:28px">🔐</div><h4 style="margin:8px 0">SSL + 2FA</h4><p style="font-size:13px;color:#ccc">Login na code ya simu</p></div>
+<div style="background:#0f2a44;padding:15px;border-radius:12px;text-align:center"><div style="font-size:28px">👥</div><h4 style="margin:8px 0">Role Access</h4><p style="font-size:13px;color:#ccc">Kila mtu anaona yake tu</p></div>
+<div style="background:#0f2a44;padding:15px;border-radius:12px;text-align:center"><div style="font-size:28px">🛡️</div><h4 style="margin:8px 0">Encrypted Data</h4><p style="font-size:13px;color:#ccc">Payments & messages zimefichwa</p></div>
+<div style="background:#0f2a44;padding:15px;border-radius:12px;text-align:center"><div style="font-size:28px">📋</div><h4 style="margin:8px 0">Activity Logs</h4><p style="font-size:13px;color:#ccc">Kila action inarekodiwa</p></div>
+</div>
+</div>
+
+<footer style="text-align:center;padding:20px;color:#666">
+<h3 style="color:#071425">COOP<span style="color:#f59e0b">PORTAL</span></h3>
+<p>Connecting Private Sector, Government, NGOs & Cooperatives</p>
+<p style="font-size:13px">© 2026 CoopPortal Demo - Built for Training / Portfolio</p>
+</footer>
+
+<script>
+document.getElementById('payMethod').addEventListener('change',function(){
+let m=this.value;let l=document.getElementById('mpesaLabel');let inp=document.getElementById('mpesaNum');
+if(m=='M-Pesa'){l.innerText='M-Pesa Number';inp.placeholder='0710 000000';}
+else if(m.includes('Card')){l.innerText='Card Number';inp.placeholder='4242 4242 4242 4242';}
+else if(m.includes('PayPal')){l.innerText='PayPal Email';inp.placeholder='you@email.com';}
+else{l.innerText='Bank Account';inp.placeholder='Account Number';}
+});
+function payNow(){
+let q=document.getElementById('payQ').value;let amt=document.getElementById('payAmt').value;let method=document.getElementById('payMethod').value;
+let msg=document.getElementById('payMsg');msg.style.color='#f59e0b';msg.innerText='⏳ Processing secure payment...';
+setTimeout(()=>{
+msg.style.color='green';msg.innerText='✅ Payment Successful!';
+let r=document.getElementById('receipt');r.style.display='block';
+document.getElementById('rNo').innerText='RC-'+Math.floor(10000+Math.random()*90000);
+document.getElementById('rQ').innerText=q;document.getElementById('rAmt').innerText=Number(amt).toLocaleString();document.getElementById('rMethod').innerText=method;
+},1500);
+}
+</script>
+<!-- PART 3 FINAL END -->
+</body>
+</html>
